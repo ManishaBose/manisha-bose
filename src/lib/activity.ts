@@ -1,0 +1,1 @@
+export type Day = { date: string; count: number }; // date = "YYYY-MM-DD"

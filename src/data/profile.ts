@@ -4,6 +4,7 @@ export const profile = {
   email: "manisha.bose149@gmail.com",
   resume: "/Manisha_Bose_Resume.pdf",
   photo: "/me.jpg", // file in /public, change to your filename
+  handles: { github: "ManishaBose", leetcode: "ManishaBose" },
   headline: {
     before: "I build software. I solve problems. I make things",
     accent: "work",
