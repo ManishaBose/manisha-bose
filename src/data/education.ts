@@ -47,4 +47,5 @@ export const certifications: Certification[] = [
     date: "June 2026",
     url: "https://www.credly.com/badges/acc91031-b3c2-4b9d-a4f7-0ad55e703a6d/linked_in_profile",
   },
+  
 ];
