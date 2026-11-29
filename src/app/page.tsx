@@ -5,6 +5,7 @@ import { ExperienceSection } from "@/components/experience-section";
 import { SkillsSection } from "@/components/skills-section";
 import { ActivitySection } from "@/components/activity-section";
 import { EducationSection } from "@/components/education-section";
+import { BlogsSection } from "@/components/blogs-section";
 
 export default function Home() {
   return (
@@ -20,6 +21,8 @@ export default function Home() {
       <ActivitySection />
       <Divider />
       <EducationSection />
+      <Divider />
+      <BlogsSection />
     </main>
   );
 }
