@@ -1,3 +1,11 @@
+import { Hero } from "@/components/hero";
+import { Divider } from "@/components/divider";
+
 export default function Home() {
-  return <div>Hello</div>;
+  return (
+    <main>
+      <Hero />
+      <Divider />
+    </main>
+  );
 }
