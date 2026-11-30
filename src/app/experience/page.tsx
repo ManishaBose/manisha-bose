@@ -4,9 +4,10 @@ import { ExperienceDetail } from "@/components/experience-detail";
 import { ExperienceTimeline } from "@/components/experience-timeline";
 
 export const metadata: Metadata = {
-  title: "Experience | Manisha",
+  title: "Experience",
   description:
     "My professional journey, the problems I've worked on, and the systems I've helped build.",
+  alternates: { canonical: "/experience" },
 };
 
 const tags = ["1+ year experience", "Software Engineering", "Backend & GenAI"];

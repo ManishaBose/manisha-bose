@@ -18,8 +18,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const project = getProject(slug);
   if (!project) return {};
   return {
-    title: `${project.name} | Manisha`,
+    title: project.name,
     description: project.description,
+    alternates: { canonical: `/projects/${slug}` },
+    openGraph: {
+      title: project.name,
+      description: project.description,
+      url: `/projects/${slug}`,
+    },
   };
 }
 

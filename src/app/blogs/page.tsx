@@ -3,9 +3,10 @@ import { blogs } from "@/data/blogs";
 import { BlogRow } from "@/components/blog-row";
 
 export const metadata: Metadata = {
-  title: "Journal | Manisha",
+  title: "Journal",
   description:
     "Thoughts, technical explorations, and lessons from building software.",
+  alternates: { canonical: "/blogs" },
 };
 
 export default function BlogsPage() {

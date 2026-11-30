@@ -3,9 +3,10 @@ import { projects } from "@/data/projects";
 import { ProjectRow } from "@/components/project-row";
 
 export const metadata: Metadata = {
-  title: "Projects | Manisha",
+  title: "Projects",
   description:
     "AI-powered tools and full-stack applications, and the engineering decisions behind them.",
+  alternates: { canonical: "/projects" },
 };
 
 export default function ProjectsPage() {

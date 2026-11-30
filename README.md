@@ -31,6 +31,7 @@ cp .env.example .env.local
 | Variable | Purpose |
 | --- | --- |
 | `GITHUB_TOKEN` | Optional. Read-only GitHub token used for the contribution heatmap. Without it, the GitHub activity is hidden. |
+| `NEXT_PUBLIC_UMAMI_WEBSITE_ID` | Optional. Website ID from Umami Cloud. Without it, the Umami script is not loaded. |
 
 ## Editing content
 

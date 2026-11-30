@@ -17,7 +17,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const blog = getBlog(slug);
   if (!blog) return {};
-  return { title: `${blog.title} | Manisha`, description: blog.excerpt };
+  return {
+    title: blog.title,
+    description: blog.excerpt,
+    alternates: { canonical: `/blogs/${slug}` },
+    openGraph: {
+      type: "article",
+      title: blog.title,
+      description: blog.excerpt,
+      url: `/blogs/${slug}`,
+      publishedTime: blog.date,
+      tags: blog.tags,
+    },
+  };
 }
 
 export default function BlogPost({ params }: Props) {
