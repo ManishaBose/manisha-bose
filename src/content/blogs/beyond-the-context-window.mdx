@@ -1,0 +1,68 @@
+Imagine having an incredibly knowledgeable assistant sitting next to you. It can explain complex algorithms, write code, and discuss almost anything. But ask it to find something in a PDF sitting on your laptop, and suddenly, it has no idea what you're talking about.
+
+Not because it lacks intelligence, but because it lacks access.
+
+This distinction between intelligence and access is one of the most interesting aspects of building AI applications.
+
+## The limitations of a context window
+
+Every Large Language Model (LLM) has something called a _context window_ — the amount of information it can process at a given time.
+
+Think of it as a working desk. The model can work with everything placed on the desk, but it cannot automatically access the thousands of books sitting on the shelves behind it.
+
+Even as context windows become larger, feeding an entire collection of documents into a model is often inefficient, expensive, and unnecessary.
+
+What if, instead of putting every book on the desk, we gave the assistant the ability to find the right book?
+
+## Giving AI assistants tools
+
+This is where the **Model Context Protocol (MCP)** comes into the picture.
+
+MCP is an open protocol that standardizes how AI applications connect with external tools and data sources.
+
+Instead of building a separate integration for every AI application, developers can expose capabilities through an MCP server. Compatible AI applications can discover these capabilities and invoke them when needed.
+
+These capabilities could include:
+
+- Reading files from a local directory.
+- Querying a database.
+- Searching through documentation.
+- Interacting with external APIs.
+
+The model doesn't need to know how these operations are implemented internally. It needs to understand what tools are available, when to use them, and how to interpret their results.
+
+## Finding the right information
+
+Access to documents solves one problem. Finding relevant information within them solves another.
+
+Traditional keyword search looks for matching words. Semantic search, on the other hand, looks for related meaning.
+
+For instance, searching for _"reducing application response time"_ could retrieve a document discussing _"performance optimization and latency reduction"_, even without an exact keyword match.
+
+This is made possible through **embeddings** — numerical representations of text that capture aspects of its meaning. These representations can be stored in a vector database and searched based on similarity.
+
+When relevant information is retrieved and supplied to an LLM to help generate a response, the approach is known as **Retrieval-Augmented Generation (RAG)**.
+
+MCP and RAG solve different but complementary problems. MCP provides a standardized way to access capabilities, while RAG helps bring relevant external knowledge into the model's context.
+
+## Putting the pieces together
+
+I explored these concepts while building my [Knowledge Assistant MCP](https://github.com/ManishaBose/knowledge-assistant-mcp) project.
+
+Built using Python, FastMCP, ChromaDB, and Sentence Transformers, the server exposes tools that allow AI assistants to discover local documents, read their contents, and perform both keyword-based and semantic searches.
+
+Rather than sending an entire document collection to the model, the system can retrieve relevant information when it is needed.
+
+What I find particularly interesting about this architecture is the separation of responsibilities. The language model handles interpretation and response generation, while the external system handles document processing, indexing, and retrieval.
+
+Of course, retrieval isn't perfect. The quality of embeddings, document chunking, and search strategies all influence the quality of the final response.
+
+## A final thought
+
+We often measure the progress of AI through larger models, better benchmarks, and longer context windows.
+
+But building useful AI systems is also about designing better ways for models to interact with the world around them.
+
+Perhaps the goal isn't always to make AI know more.
+
+**Sometimes, it's simply to help it know where to look.**

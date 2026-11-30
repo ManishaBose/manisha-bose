@@ -19,13 +19,12 @@ export default function BlogsPage() {
         </p>
         <h1 className="mt-3 max-w-4xl text-balance font-serif text-[clamp(2.25rem,5vw,4rem)] font-medium leading-[1.05] tracking-tight">
           On building things,
-          <br className="hidden sm:block" />{" "}
-          and <em className="italic text-accent">thinking</em> about them.
+          <br className="hidden sm:block" /> and{" "}
+          <em className="italic text-accent">thinking</em> about them.
         </h1>
         <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
           A collection of thoughts, technical explorations, and lessons from
-          building software. I write to understand things better, question
-          assumptions, and make sense of the ever-evolving world of technology.
+          building software.
         </p>
       </header>
 
