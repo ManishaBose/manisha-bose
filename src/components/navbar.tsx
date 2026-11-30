@@ -5,8 +5,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Download, Mail, Menu, X } from "lucide-react";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
+import { profile } from "@/data/profile";
 
-const EMAIL = "manishabose149@example.com";
+const EMAIL = profile.email;
 const RESUME = "/Manisha_Bose_Resume.pdf";
 
 const links = [
