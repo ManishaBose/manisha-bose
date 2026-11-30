@@ -1,36 +1,53 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Manisha Bose — Portfolio
 
-## Getting Started
+Personal portfolio built with Next.js (App Router), React, TypeScript and Tailwind CSS v4.
 
-First, run the development server:
+## Features
+
+- Light, dark and system themes (`next-themes`)
+- Home, Experience, Projects and Blog pages
+- Blog posts and project write-ups authored in MDX
+- Live LeetCode and GitHub activity (cached, with a fallback if the APIs fail)
+
+## Getting started
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Other scripts: `npm run build`, `npm run start`, `npm run lint`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Environment variables
 
-## Learn More
+Copy the example file and fill it in:
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+cp .env.example .env.local
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Variable | Purpose |
+| --- | --- |
+| `GITHUB_TOKEN` | Optional. Read-only GitHub token used for the contribution heatmap. Without it, the GitHub activity is hidden. |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Editing content
 
-## Deploy on Vercel
+| What | Where |
+| --- | --- |
+| Name, links, hero text, quote | `src/data/profile.ts` |
+| Experience | `src/data/experience.ts` |
+| Education, skills | `src/data/education.ts`, `src/data/skills.ts` |
+| Projects (metadata) | `src/data/projects.ts` |
+| Project screenshots | `public/projects/<slug>.png` |
+| Project write-ups | `src/content/projects/<slug>.mdx` |
+| Blog index (metadata) | `src/data/blogs.ts` |
+| Blog posts | `src/content/blogs/<slug>.mdx` |
+| LeetCode fallback numbers | `src/data/leetcode-fallback.ts` |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Adding a blog post or project needs two steps: add the entry in the data file, then create the MDX file with the same slug.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Deploy
+
+Deploy on [Vercel](https://vercel.com/new) and set the environment variables in the project settings.

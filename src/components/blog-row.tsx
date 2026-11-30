@@ -2,9 +2,10 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import type { Blog } from "@/data/blogs";
 
-const monthYear = (date: string) =>
+const formatDate = (date: string) =>
   new Date(date + "T00:00:00Z").toLocaleDateString("en-US", {
     month: "short",
+    day: "numeric",
     year: "numeric",
     timeZone: "UTC",
   });
@@ -20,7 +21,7 @@ export function BlogRow({ blog }: { blog: Blog }) {
       >
         <div className="font-mono text-xs uppercase leading-relaxed tracking-[0.15em] text-muted">
           <time dateTime={date} className="block text-foreground/80">
-            {monthYear(date)}
+            {formatDate(date)}
           </time>
           <p className="mt-1.5">{readingTime} min read</p>
         </div>

@@ -1,9 +1,9 @@
 import type { LeetcodeStats } from "@/lib/leetcode";
 
 export const leetcodeFallback: LeetcodeStats = {
-  username: "",
-  solved: { all: 0, easy: 0, medium: 0, hard: 0 }, // TODO: your last known totals
-  streak: 0,
-  activeDays: 0,
+  username: "ManishaBose",
+  solved: { all: 717, easy: 337, medium: 334, hard: 46 }, 
+  streak: 39,
+  activeDays: 156,
   days: [], // empty = heatmap is hidden
 };

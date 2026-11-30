@@ -38,10 +38,20 @@ const QUERY = `
 export async function getLeetcodeStats(
   username: string,
 ): Promise<LeetcodeStats> {
+  try {
+    return await fetchLeetcodeStats(username);
+  } catch (e) {
+    console.error("LeetCode fetch failed:", e);
+    return { ...leetcodeFallback, username };
+  }
+}
+
+// Throws on failure so a bad response is never stored in the cache.
+async function fetchLeetcodeStats(username: string): Promise<LeetcodeStats> {
   "use cache";
   cacheLife("hours");
 
-  try {
+  {
     const res = await fetch("https://leetcode.com/graphql", {
       method: "POST",
       headers: {
@@ -112,8 +122,5 @@ export async function getLeetcodeStats(
         : undefined,
       days,
     };
-  } catch (e) {
-    console.error("LeetCode fetch failed:", e);
-    return { ...leetcodeFallback, username };
   }
 }

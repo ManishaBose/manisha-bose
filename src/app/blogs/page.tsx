@@ -26,18 +26,23 @@ export default function BlogsPage() {
           A collection of thoughts, technical explorations, and lessons from
           building software.
         </p>
+        <ul className="mt-5 flex flex-wrap gap-2">
+          {[
+            `${String(blogs.length).padStart(2, "0")} articles`,
+            `Est. ${est}`,
+          ].map((tag) => (
+            <li
+              key={tag}
+              className="rounded-full border border-border bg-foreground/5 px-3 py-1.5 text-sm text-muted"
+            >
+              {tag}
+            </li>
+          ))}
+        </ul>
       </header>
 
       <section className="mt-12" aria-label="All writings">
-        <div className="flex items-center justify-between border-b border-border pb-4 font-mono text-xs uppercase tracking-[0.2em] text-muted">
-          <p>{String(blogs.length).padStart(2, "0")} articles</p>
-          <p>Est. {est}</p>
-        </div>
-        <div className="flex items-center justify-between border-b border-border py-4 font-mono text-xs uppercase tracking-[0.2em] text-muted">
-          <h2>All writings</h2>
-          <p>Newest first</p>
-        </div>
-        <ul>
+        <ul className="border-t border-border">
           {blogs.map((blog) => (
             <BlogRow key={blog.slug} blog={blog} />
           ))}

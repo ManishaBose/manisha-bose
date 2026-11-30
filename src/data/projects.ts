@@ -54,6 +54,7 @@ export const projects: Project[] = [
   {
     slug: "knowledge-assistant-mcp",
     name: "Knowledge Assistant MCP",
+    image: "/projects/knowledge-assistant-mcp.png",
     demonstrates: "AI infrastructure, backend engineering, retrieval systems",
     kind: "MCP server",
     year: "2026",
@@ -105,6 +106,7 @@ export const projects: Project[] = [
   // --------------------------------------------------
   {
     slug: "exambit",
+    image: "/projects/exambit.png",
     name: "ExamBit",
     demonstrates: "Full-stack architecture, complex workflows, leadership",
     kind: "Web app",
@@ -160,6 +162,7 @@ export const projects: Project[] = [
   // --------------------------------------------------
   {
     slug: "ai-chatbot",
+    image: "/projects/ai-chatbot.png",
     name: "AI Chatbot",
     demonstrates: "LLM integration and context management",
     kind: "AI application",
@@ -207,6 +210,7 @@ export const projects: Project[] = [
   // --------------------------------------------------
   {
     slug: "books-read",
+    image: "/projects/books-read.png",
     name: "Books Read",
     demonstrates: "Backend fundamentals, SQL, API integration",
     kind: "Web app",
@@ -258,6 +262,7 @@ export const projects: Project[] = [
   // --------------------------------------------------
   {
     slug: "pledge-enterprise",
+    image: "/projects/pledge-enterprise.png",
     name: "Pledge Enterprise",
     demonstrates: "Frontend engineering and client delivery",
     kind: "Web app",

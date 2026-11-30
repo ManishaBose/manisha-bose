@@ -20,10 +20,10 @@ export const profile = {
     "Software Architecture",
   ],
   socials: [
-    { label: "LinkedIn", href: "https://www.linkedin.com/in/your-handle" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/manishabose/" },
     { label: "GitHub", href: `https://github.com/${handles.github}` },
     { label: "LeetCode", href: `https://leetcode.com/u/${handles.leetcode}/` },
-    { label: "Instagram", href: "https://www.instagram.com/your-handle" },
+    { label: "Instagram", href: "https://www.instagram.com/m.a.n.i.s.h.a_14/" },
   ],
 
   philosophy: {
