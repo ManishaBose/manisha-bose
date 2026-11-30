@@ -1,10 +1,14 @@
 import { notFound } from "next/navigation";
-import { getProject } from "@/data/projects";
+import { getProject, projects } from "@/data/projects";
 import { ogSize, renderOg } from "@/lib/og";
 
 export const alt = "Project";
 export const size = ogSize;
 export const contentType = "image/png";
+
+export function generateStaticParams() {
+  return projects.map((project) => ({ slug: project.slug }));
+}
 
 export default async function Image({
   params,

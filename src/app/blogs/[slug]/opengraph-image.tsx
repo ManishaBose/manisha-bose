@@ -1,11 +1,15 @@
 import { notFound } from "next/navigation";
-import { getBlog } from "@/data/blogs";
+import { getBlog, blogs } from "@/data/blogs";
 import { formatDate } from "@/lib/format";
 import { ogSize, renderOg } from "@/lib/og";
 
 export const alt = "Blog post";
 export const size = ogSize;
 export const contentType = "image/png";
+
+export function generateStaticParams() {
+  return blogs.map((blog) => ({ slug: blog.slug }));
+}
 
 export default async function Image({
   params,
