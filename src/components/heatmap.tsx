@@ -24,7 +24,6 @@ const MONTHS = [
   "Nov",
   "Dec",
 ];
-const MOBILE_WEEKS = 22; // phones show only the most recent weeks
 
 // group days into Sunday-first weeks, padding the first week
 function toWeeks(days: Day[]): Cell[][] {
@@ -77,6 +76,13 @@ function makeLevel(days: Day[]) {
       : Math.min(4, Math.max(1, Math.ceil((count / ref) * 4)));
 }
 
+// keep tooltips inside the container at the left and right edges
+function side(i: number, total: number) {
+  if (i < total * 0.3) return "left-0";
+  if (i > total * 0.7) return "right-0";
+  return "left-1/2 -translate-x-1/2";
+}
+
 export function Heatmap({ days, unit }: { days: Day[]; unit: string }) {
   const weeks = toWeeks(days);
   if (!weeks.length) return null;
@@ -94,18 +100,20 @@ export function Heatmap({ days, unit }: { days: Day[]; unit: string }) {
   return (
     <div>
       <div className="pb-1">
-        <div className="flex w-full gap-[3px]">
+        <div className="flex w-full gap-px md:gap-[3px]">
           {weeks.map((week, i) => (
             <div
               key={i}
-              className={`flex min-w-0 flex-1 flex-col gap-[3px] ${
-                i < weeks.length - MOBILE_WEEKS ? "max-md:hidden" : ""
-              }`}
+              className="flex min-w-0 flex-1 flex-col gap-px md:gap-[3px]"
             >
               {/* month label row; absolute so text never widens the column */}
               <div className="relative h-4">
                 {labels.has(i) && (
-                  <span className="absolute left-0 whitespace-nowrap text-[10px] leading-4 text-muted">
+                  <span
+                    className={`absolute left-0 whitespace-nowrap text-[10px] leading-4 text-muted ${
+                      MONTHS.indexOf(labels.get(i)!) % 2 === 1 ? "max-md:hidden" : ""
+                    }`}
+                  >
                     {labels.get(i)}
                   </span>
                 )}
@@ -122,7 +130,7 @@ export function Heatmap({ days, unit }: { days: Day[]; unit: string }) {
                     />
                     <span
                       role="tooltip"
-                      className="pointer-events-none absolute bottom-full left-1/2 mb-2 -translate-x-1/2 translate-y-1 whitespace-nowrap rounded-md border border-border bg-background px-2 py-1 text-xs text-foreground opacity-0 shadow-md transition duration-150 ease-out group-hover:translate-y-0 group-hover:opacity-100"
+                      className={`pointer-events-none absolute bottom-full mb-2 translate-y-1 whitespace-nowrap ${side(i, weeks.length)} rounded-md border border-border bg-background px-2 py-1 text-xs text-foreground opacity-0 shadow-md transition duration-150 ease-out group-hover:translate-y-0 group-hover:opacity-100`}
                     >
                       <b className="font-medium">
                         {cell.count} {unit}

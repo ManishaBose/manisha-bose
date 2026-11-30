@@ -25,11 +25,11 @@ export function CopyEmail({ email }: { email: string }) {
       type="button"
       onClick={copy}
       aria-label="Copy email address"
-      className="group inline-flex h-11 items-center gap-3 rounded-full border border-border px-5 text-sm transition-colors hover:border-accent/50 cursor-pointer"
+      className="group inline-flex h-11 max-w-full items-center gap-3 rounded-full border border-border px-4 text-sm transition-colors hover:border-accent/50 cursor-pointer sm:px-5"
     >
-      <span className="font-mono">{email}</span>
-      <span className="h-4 w-px bg-border" aria-hidden />
-      <span className="inline-flex items-center gap-1.5 text-muted transition-colors group-hover:text-accent">
+      <span className="min-w-0 truncate font-mono text-xs sm:text-sm">{email}</span>
+      <span className="h-4 w-px shrink-0 bg-border" aria-hidden />
+      <span className="inline-flex shrink-0 items-center gap-1.5 text-muted transition-colors group-hover:text-accent">
         {copied ? (
           <Check className="size-3.5" aria-hidden />
         ) : (

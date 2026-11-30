@@ -38,7 +38,7 @@ function Panel({
 function Stat({ value, label }: { value: string | number; label: string }) {
   return (
     <div>
-      <p className="font-serif text-4xl font-medium tracking-tight">{value}</p>
+      <p className="font-serif text-3xl font-medium tracking-tight sm:text-4xl">{value}</p>
       <p className="mt-1 text-sm text-muted">{label}</p>
     </div>
   );
