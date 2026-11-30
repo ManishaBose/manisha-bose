@@ -3,10 +3,5 @@ export default function BlogsLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return (
-    <div>
-      Blogs Sections
-      <div>{children}</div>
-    </div>
-  );
+  return <>{children}</>;
 }

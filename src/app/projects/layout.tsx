@@ -3,10 +3,5 @@ export default function ProjectsLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return (
-    <div>
-      Projects Sections
-      <div>{children}</div>
-    </div>
-  );
+  return <>{children}</>;
 }

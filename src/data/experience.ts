@@ -1,4 +1,6 @@
 
+export type Impact = { value: string; title: string; description: string };
+
 export type Experience = {
   id: string;
   company: string;
@@ -6,9 +8,13 @@ export type Experience = {
   type: "Full-time" | "Part-time" | "Contract" | "Freelance" | "Internship";
   location: string;
   period: string;
+  start: string; // "YYYY-MM"
+  end?: string; // "YYYY-MM"; omit while ongoing
   current?: boolean;
   summary: string;
   highlights: string[];
+  impact?: Impact[];
+  contributions?: string[];
   stack: string[];
   url?: string;
 };
@@ -21,9 +27,34 @@ export const experience: Experience[] = [
     type: "Full-time",
     location: "Bengaluru, India",
     period: "Aug 2025 – Present",
+    start: "2025-08",
     current: true,
     summary:
       "Building production AI-powered engineering tools, including multi-agent testing systems, MCP servers, and LLM-based debugging solutions. Working across Python, React, Next.js, and Node.js.",
+    impact: [
+      {
+        value: "60%",
+        title: "Reduction in end-to-end testing time",
+        description:
+          "Built agent workflows using Python, LangChain, LangGraph, and RAG for a multi-agent UI testing platform.",
+      },
+      {
+        value: "50%",
+        title: "Reduction in manual code review effort",
+        description:
+          "Developed a Python MCP server for automated code reviews against internal quality standards, used across 15+ projects.",
+      },
+      {
+        value: "30%",
+        title: "Improvement in debugging productivity",
+        description:
+          "Contributed to an LLM-based debugging tool that analyzes Jenkins CI/CD and local execution artifacts.",
+      },
+    ],
+    contributions: [
+      "Built most of the platform's React, Next.js, and TypeScript frontend.",
+      "Contributed to the Node.js backend for MCP integrations for test generation, XPath identification, and Selenium script creation.",
+    ],
     highlights: [
       "Built agent workflows using Python, LangChain, LangGraph, and RAG for a multi-agent UI testing platform, reducing end-to-end testing time by 60%.",
       "Built most of the platform's React, Next.js, and TypeScript frontend and contributed to its Node.js backend, integrating MCP servers to generate test cases, identify XPaths, and create Selenium scripts.",
@@ -51,6 +82,8 @@ export const experience: Experience[] = [
     type: "Internship",
     location: "Coimbatore, India",
     period: "Mar 2025 – Jul 2025",
+    start: "2025-03",
+    end: "2025-07",
     summary:
       "Developed and deployed a full-stack meal-planning and nutrition platform, building REST APIs, customer-facing workflows, authentication, and payment integrations.",
     highlights: [
